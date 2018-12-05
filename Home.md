@@ -8,4 +8,75 @@ Welcome to the personal-nexus wiki!
 * 登录 admin  admin123
 * 修改密码 设置->用户->添加用户（上面的系统用户，下面是匿名用户）
 
+## 配置 .m2 里面的setting.xml (如果没有的话就添加)
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+    <!-- the path to the local repository - defaults to ~/.m2/repository
+   -->
+    <!-- <localRepository>/path/to/local/repo</localRepository>
+    -->
+    <mirrors>
+        <mirror> <!--Send all requests to the public group -->
+            <id>nexus</id>
+            <mirrorOf>*</mirrorOf>
+            <url>http://localhost:8081/repository/maven-public</url>
+        </mirror>
+    </mirrors>
+    <activeProfiles>
+        <!--make the profile active all the time -->
+        <activeProfile>nexus</activeProfile>
+    </activeProfiles>
+    <profiles>
+        <profile>
+            <id>nexus</id>
+            <!--Override the repository (and pluginRepository) "central" from the Maven Super POM
+                to activate snapshots for both! -->
+            <repositories>
+                <repository>
+                    <id>central</id>
+                    <url>http://localhost:8081/repository/maven-public/</url>
+                    <releases>
+                        <enabled>true</enabled>
+                    </releases>
+                    <snapshots>
+                        <enabled>true</enabled>
+                    </snapshots>
+                </repository>
+            </repositories>
+            <pluginRepositories>
+                <pluginRepository>
+                    <id>central</id>
+                    <url>http://localhost:8081/repository/maven-public/</url>
+                    <releases>
+                        <enabled>true</enabled>
+                    </releases>
+                    <snapshots>
+                        <enabled>true</enabled>
+                    </snapshots>
+                </pluginRepository>
+            </pluginRepositories>
+        </profile>
+    </profiles>
+
+    
+
+    <pluginGroups>
+        <pluginGroup>org.sonatype.plugins</pluginGroup>
+    </pluginGroups>
+    <servers>
+        <server>
+            <id>nexus</id>
+            <username>wj</username>
+            <password>wj123</password>
+        </server>
+    </servers>
+
+
+</settings>
+```
 
